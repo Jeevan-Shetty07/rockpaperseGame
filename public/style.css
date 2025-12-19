@@ -1,0 +1,217 @@
+body {
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Poppins, sans-serif;
+  color: white;
+}
+
+.card {
+  background: #020617;
+  padding: 20px;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 18px;
+  box-shadow: 0 0 40px #38bdf8;
+  text-align: center;
+}
+
+input,
+button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+input {
+  background: #0f172a;
+  color: white;
+}
+
+button {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  font-weight: bold;
+}
+
+.choices {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+.choice {
+  width: 90px;
+  height: 90px;
+  font-size: 36px;
+}
+
+.choice:disabled {
+  opacity: 0.4;
+}
+
+/* COUNTDOWN */
+#countdown {
+  font-size: 60px;
+  font-weight: bold;
+  animation: zoom 0.5s ease;
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ARENA */
+#arena {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.move {
+  font-size: 70px;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.vs {
+  margin: 0 15px;
+  font-size: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* MOBILE FRIENDLY */
+@media (max-width: 480px) {
+  .choice {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+  }
+}
+/* WINNER OVERLAY */
+#winnerOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  pointer-events: none;   /* ✅ allow clicks through when hidden */
+}
+
+#winnerOverlay:not(.hidden) {
+  pointer-events: auto;   /* ✅ block clicks only when visible */
+}
+
+
+#winnerText {
+  font-size: 42px;
+  font-weight: bold;
+  color: #22c55e;
+  animation: zoomPulse 1s ease infinite;
+}
+
+@keyframes zoomPulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+.hidden {
+  display: none;
+}
+/* ===== FORCE ALL OVERLAYS TO BE NON-CLICKABLE WHEN HIDDEN ===== */
+.hidden {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Only overlay should capture clicks when visible */
+#winnerOverlay {
+  pointer-events: auto;
+}
+
+/* Countdown & arena should NEVER block clicks */
+#countdown,
+#arena {
+  pointer-events: none;
+}
+/* ===== PREMIUM WINNER OVERLAY ===== */
+
+#winnerOverlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #020617, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.winner-card {
+  background: linear-gradient(145deg, #020617, #0f172a);
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(34,197,94,0.6);
+  animation: winnerEnter 0.8s ease forwards;
+}
+
+@keyframes winnerEnter {
+  from {
+    transform: scale(0.5) translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.trophy {
+  font-size: 60px;
+  animation: trophyBounce 1.2s infinite;
+}
+
+@keyframes trophyBounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.winner-name {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #22c55e;
+  text-shadow: 0 0 10px rgba(34,197,94,0.8);
+}
+
+.winner-sub {
+  font-size: 14px;
+  margin-top: 6px;
+  color: #94a3b8;
+}

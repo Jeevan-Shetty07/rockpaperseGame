@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>RPS Duel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- WINNER OVERLAY (MATCH RESULT) -->
+ <div id="winnerOverlay" class="hidden">
+  <div class="winner-card">
+    <div class="trophy">🏆</div>
+    <div id="winnerText" class="winner-name"></div>
+    <div class="winner-sub">Champion of this match</div>
+  </div>
+</div>
+
+
+
+    <div class="card">
+      <h1>RPS Duel</h1>
+
+      <!-- MODE -->
+      <div id="mode">
+        <button id="showCreateBtn">Create Room</button>
+        <button id="showJoinBtn">Join Room</button>
+      </div>
+
+      <!-- CREATE -->
+      <div id="create" class="hidden">
+        <input id="name" placeholder="Your Name" />
+        <input id="rounds" type="number" placeholder="Rounds" />
+        <button id="createBtn">Create & Wait</button>
+      </div>
+
+      <!-- JOIN -->
+      <div id="join" class="hidden">
+        <input id="joinName" placeholder="Your Name" />
+        <input id="roomJoin" placeholder="Room ID" />
+        <button id="joinBtn">Join Game</button>
+      </div>
+
+      <!-- INFO -->
+      <p id="roomInfo"></p>
+      <p id="status"></p>
+
+      <!-- COUNTDOWN -->
+      <div id="countdown" class="hidden"></div>
+
+      <!-- ARENA (ROUND REVEAL) -->
+      <div id="arena" class="hidden">
+        <div class="move" id="p1Move">❓</div>
+        <div class="vs">VS</div>
+        <div class="move" id="p2Move">❓</div>
+      </div>
+
+      <!-- GAME -->
+      <div id="game" class="hidden">
+        <h3 id="score"></h3>
+        <h4 id="roundText"></h4>
+
+        <div class="choices">
+          <button class="choice" onclick="play('rock')">✊</button>
+          <button class="choice" onclick="play('paper')">📄</button>
+          <button class="choice" onclick="play('scissors')">✂️</button>
+        </div>
+
+        <button id="again" class="hidden" onclick="playAgain()">
+          Play Again
+        </button>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
